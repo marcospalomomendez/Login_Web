@@ -23,18 +23,17 @@ public class AdminController {
             var usuariosActivos = usuarioService.obtenerUsuariosActivos();
             var usuariosInactivos = usuarioService.obtenerUsuariosInactivos();
             // Contar administradores
-            long totalAdmins = todosUsuarios.stream()
-                    .filter(u -> u.getRoles().stream()
-                            .anyMatch(r -> r.getNombre().equals("ADMIN")))
-                    .count();
+
+            long totalAdmins = usuarioService.contarAdmins();
+            long usuariosNormales = usuarioService.contarUsuariosNormalesActivos();
 
             model.addAttribute("usuario", usuario);
             model.addAttribute("totalUsuarios", todosUsuarios.size());
-            model.addAttribute("usuariosActivos", usuariosActivos);  // Lista completa
-            model.addAttribute("usuariosInactivos", usuariosInactivos); // Lista completa
+            model.addAttribute("usuariosActivos", usuariosActivos.size());  // Lista completa
+            model.addAttribute("usuariosInactivos", usuariosInactivos.size()); // Lista completa
             model.addAttribute("usuarios", todosUsuarios);  // Para la tabla
             model.addAttribute("totalAdmins", totalAdmins);
-            model.addAttribute("usuariosNormales", todosUsuarios.size() - totalAdmins);
+            model.addAttribute("usuariosNormales", usuariosNormales);
             return "admin";
         } catch (Exception e) {
             return "redirect:/login";

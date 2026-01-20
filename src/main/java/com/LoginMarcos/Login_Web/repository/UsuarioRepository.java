@@ -20,4 +20,10 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     List<Usuario> findByActivoTrue();
 
     List<Usuario> findByActivoFalse();
+
+    // Total de administradores (activos o no)
+    long countByRoles_Nombre(String nombreRol);
+
+    // Usuarios normales activos (sin rol ADMIN)
+    long countByActivoTrueAndRoles_Nombre(String nombreRol);
 }

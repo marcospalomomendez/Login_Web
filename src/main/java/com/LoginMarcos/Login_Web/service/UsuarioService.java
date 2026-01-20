@@ -64,4 +64,13 @@ public class UsuarioService {
             return List.of(); // Retorna lista vacía en caso de error
         }
     }
+
+    public long contarAdmins() {
+        return usuarioRepository.countByRoles_Nombre("ADMIN");
+    }
+
+    public long contarUsuariosNormalesActivos() {
+        // Todos los activos con rol USUARIO
+        return usuarioRepository.countByActivoTrueAndRoles_Nombre("USUARIO");
+    }
 }
